@@ -104,6 +104,8 @@ envwhere PATH --no-systemd
 Exit codes: `0` something was found, `1` nothing sets the variable and this process does not
 have it, `3` invalid variable name.
 
+Code 2 is not used by this tool. A usage error exits 3, because the parser's default of 2 would otherwise be indistinguishable from a real result.
+
 ## Install
 
 ```

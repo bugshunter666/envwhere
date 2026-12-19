@@ -16,6 +16,15 @@ EXIT_NOT_FOUND = 1
 EXIT_USAGE = 3
 
 
+class Parser(argparse.ArgumentParser):
+    """Usage errors exit 3, not argparse's default 2, so each code means one thing."""
+
+    def error(self, message):
+        self.print_usage(sys.stderr)
+        print(f"{self.prog}: {message}", file=sys.stderr)
+        raise SystemExit(EXIT_USAGE)
+
+
 def _link_line(link: Link, position: int) -> List[str]:
     if link.kind == "file":
         where = f"{link.where}:{link.line}"
@@ -101,7 +110,7 @@ def as_json(t: Trace) -> dict:
 
 
 def main(argv: Optional[List[str]] = None) -> int:
-    p = argparse.ArgumentParser(
+    p = Parser(
         prog="envwhere",
         description="Show where an environment variable comes from, in the order your shell applies it.",
         epilog="Examples:\n"
