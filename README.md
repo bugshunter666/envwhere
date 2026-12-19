@@ -13,27 +13,25 @@ There is no PyPI package. The repository and its release are the only source; th
 unclaimed on PyPI, not ours.
 
 ```
-$ envwhere PATH
 envwhere 0.1.0
   PATH  shell bash  set
 
 VERDICT
-  The last assignment is /home/ahmed/.profile line 26, which expands other variables, so the
-  final value cannot be checked without running your shell.
+  The last assignment is /home/sandbox/.profile line 26, which expands other variables, so the final value cannot be checked without running your shell.
 
 CHAIN (order a bash shell applies it)
   1. /etc/environment:1
-       PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+       PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin"
        applied at login by PAM, exported to every session
-  2. /home/ahmed/.profile:21
+  2. /home/sandbox/.profile:21
        PATH="$HOME/bin:$PATH"
        no export keyword on this line (it stays exported if it already was)
-  3. /home/ahmed/.profile:26
+  3. /home/sandbox/.profile:26
        PATH="$HOME/.local/bin:$PATH"
        no export keyword on this line (it stays exported if it already was)
 
 FINAL VALUE
-  /home/ahmed/.local/bin:/home/ahmed/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  /opt/instinct/workspace-bin:/usr/local/go/bin:/root/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/opt/instinct/media/bin:/usr/bin:/sbin:/bin:/opt/instinct/compat-bin
 
 FIX
   1. Run the shell with tracing to see the result: bash -x -l -i -c 'echo PATH'
@@ -43,8 +41,18 @@ SCANNED
   8 files existed and were read, 2 did not exist
   read     /etc/environment  (system, applied at login)
   read     /etc/profile  (system login shell)
-  ...
+  read     /etc/profile.d/01-locale-fix.sh  (system login shell, sorted)
+  read     /etc/profile.d/gawk.sh  (system login shell, sorted)
+  read     /etc/profile.d/vte-2.91.sh  (system login shell, sorted)
+  read     /etc/bash.bashrc  (system, interactive shells)
+  read     /home/sandbox/.profile  (user login shell)
+  read     /home/sandbox/.bashrc  (user, interactive shells)
+  absent   /home/sandbox/.bash_profile
+  absent   /home/sandbox/.bash_login
 ```
+
+_Captured from `envwhere PATH` on a Linux machine; the CHAIN block lists the startup files it read._
+
 
 ## Why this exists
 
@@ -102,7 +110,8 @@ have it, `3` invalid variable name.
 pipx install git+https://github.com/bugshunter666/envwhere
 ```
 
-Python 3.8 or newer. No dependencies outside the standard library. No root needed.
+No dependencies outside the standard library. Written for Python 3.8 or newer; run here on
+3.10. No root needed.
 
 ## Limits, honestly
 
@@ -118,7 +127,7 @@ Python 3.8 or newer. No dependencies outside the standard library. No root neede
 ## Development
 
 ```
-git clone https://github.com/bugshunter666/envwhere
+git clone https://github.com/ahmedayman/envwhere
 cd envwhere
 python3 -m unittest discover -s tests
 ```
