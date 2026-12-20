@@ -15,7 +15,7 @@ There is no PyPI package. The repository and its release are the only source; th
 unclaimed on PyPI, not ours.
 
 ```
-envwhere 0.1.0
+envwhere 0.1.1
   PATH  shell bash  set
 
 VERDICT
@@ -33,7 +33,7 @@ CHAIN (order a bash shell applies it)
        no export keyword on this line (it stays exported if it already was)
 
 FINAL VALUE
-  /opt/instinct/workspace-bin:/usr/local/go/bin:/root/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/opt/instinct/media/bin:/usr/bin:/sbin:/bin:/opt/instinct/compat-bin
+  /tmp/venv/bin:/opt/instinct/workspace-bin:/usr/local/go/bin:/root/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/opt/instinct/media/bin:/usr/bin:/sbin:/bin:/opt/instinct/compat-bin
 
 FIX
   1. Run the shell with tracing to see the result: bash -x -l -i -c 'echo PATH'
