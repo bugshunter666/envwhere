@@ -131,7 +131,7 @@ No dependencies outside the standard library. Written for Python 3.8 or newer; r
 ## Development
 
 ```
-git clone https://github.com/ahmedayman/envwhere
+git clone https://github.com/bugshunter666/envwhere
 cd envwhere
 python3 -m unittest discover -s tests
 ```
