@@ -1,5 +1,7 @@
 # envwhere
 
+[![test](https://github.com/bugshunter666/envwhere/actions/workflows/test.yml/badge.svg)](https://github.com/bugshunter666/envwhere/actions/workflows/test.yml)
+
 Show where an environment variable comes from, in the order your shell applies it.
 
 If you were searching for it: **where is my environment variable actually set**, or **why is
