@@ -8,11 +8,8 @@ If you were searching for it: **where is my environment variable actually set**,
 PATH different inside a script than in my terminal**.
 
 ```
-pipx install git+https://github.com/bugshunter666/envwhere
+pipx install envwhere
 ```
-
-There is no PyPI package. The repository and its release are the only source; the name is
-unclaimed on PyPI, not ours.
 
 ```
 envwhere 0.1.1
@@ -111,7 +108,7 @@ Code 2 is not used by this tool. A usage error exits 3, because the parser's def
 ## Install
 
 ```
-pipx install git+https://github.com/bugshunter666/envwhere
+pipx install envwhere
 ```
 
 No dependencies outside the standard library. Written for Python 3.8 or newer; run here on
