@@ -10,6 +10,9 @@ pipx install envwhere
 - Prints the final value, and says so plainly when the last assignment expands other variables and cannot be resolved without running your shell.
 - Useful when PATH differs between your terminal and a script, or a variable is set somewhere you cannot find.
 
+The same problem, explained end to end with the commands that show it on your own machine:
+https://bugshunter666.github.io/path-different-in-script/
+
 ## Example
 
 ```
