@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "envwhere"
-version = "0.1.3"
+version = "0.1.4"
 description = "Show where an environment variable comes from, in the order your shell applies it"
 readme = "README.md"
 requires-python = ">=3.8"
